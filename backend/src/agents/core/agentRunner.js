@@ -9,7 +9,7 @@
  * - structured error wrapping
  */
 
-const { v4: uuidv4 } = require('uuid');
+const { randomUUID: uuidv4 } = require('node:crypto');
 const { getDBStatus } = require('../../config/db');
 
 // Lazy-load models to avoid circular dep issues at require-time

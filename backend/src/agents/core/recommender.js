@@ -6,7 +6,7 @@
  * All recommendations default to human_review_required=true.
  */
 
-const { v4: uuidv4 } = require('uuid');
+const { randomUUID: uuidv4 } = require('node:crypto');
 const { requiresHumanReview } = require('./rules');
 
 /**

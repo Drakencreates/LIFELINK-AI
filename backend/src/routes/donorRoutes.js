@@ -15,7 +15,7 @@
 
 const express = require('express');
 const router = express.Router();
-const { v4: uuidv4 } = require('uuid');
+const { randomUUID: uuidv4 } = require('node:crypto');
 const Donor = require('../models/Donor');
 const { requireAuth } = require('../middleware/auth');
 
