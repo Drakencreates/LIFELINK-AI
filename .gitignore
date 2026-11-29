@@ -55,9 +55,6 @@ data/raw/*.csv
 data/raw/*.zip
 data/raw/*.parquet
 !data/raw/.gitkeep
-models/saved/*.pkl
-models/saved/*.joblib
-models/saved/*.onnx
 !models/saved/.gitkeep
 
 # IDE & OS files

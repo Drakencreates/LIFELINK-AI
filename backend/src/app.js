@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const config = require('./config');
+const { connectDB } = require('./config/db');
 const requestTracker = require('./middleware/requestTracker');
 const errorHandler = require('./middleware/errorHandler');
 const { authenticate } = require('./middleware/auth');
@@ -21,6 +22,11 @@ app.use(cors({
 }));
 
 app.use(express.json());
+
+app.use(async (req, res, next) => {
+  await connectDB();
+  next();
+});
 
 // Request Traceability
 app.use(requestTracker);

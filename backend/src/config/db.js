@@ -2,6 +2,7 @@ const mongoose = require('mongoose');
 const config = require('./index');
 
 let isConnected = false;
+let connectionPromise = null;
 let mockConnected = null;
 
 const setMockConnected = (val) => {
@@ -9,17 +10,25 @@ const setMockConnected = (val) => {
 };
 
 const connectDB = async () => {
-  if (isConnected) return;
-  try {
-    const conn = await mongoose.connect(config.MONGODB_URI, {
-      serverSelectionTimeoutMS: 2000
-    });
+  if (isConnected && mongoose.connection.readyState === 1) return;
+  if (connectionPromise) return connectionPromise;
+
+  connectionPromise = mongoose.connect(config.MONGODB_URI, {
+    serverSelectionTimeoutMS: 2000
+  })
+    .then((conn) => {
     isConnected = true;
     console.log(`[MongoDB] Connected: ${conn.connection.host}`);
-  } catch (err) {
+    })
+    .catch((err) => {
     isConnected = false;
     console.warn(`[MongoDB] Warning: Could not connect to MongoDB (${err.message}). Running in degraded mode without persistence.`);
-  }
+    })
+    .finally(() => {
+      connectionPromise = null;
+    });
+
+  return connectionPromise;
 };
 
 const getDBStatus = () => {
