@@ -1,0 +1,70 @@
+{
+  "dataset_name": "LIFELINK AI Synthetic Operational Suite",
+  "dataset_version": "1.0.0",
+  "schema_version": "1.0.0",
+  "generation_timestamp": "2026-11-24T11:26:35.913387+00:00",
+  "random_seed": 42,
+  "is_synthetic": true,
+  "demonstration_notice": "SYNTHETIC OPERATIONAL DATA for prototype demonstration only. NOT actual hospital statistics.",
+  "files": {
+    "demand": {
+      "file": "demand.csv",
+      "rows": 93568,
+      "columns": [
+        "date",
+        "blood_bank_id",
+        "blood_group",
+        "component",
+        "units_requested",
+        "units_issued",
+        "emergency_requests",
+        "region"
+      ]
+    },
+    "inventory": {
+      "file": "inventory.csv",
+      "rows": 434,
+      "columns": [
+        "inventory_id",
+        "blood_bank_id",
+        "blood_group",
+        "component",
+        "units_available",
+        "collection_date",
+        "expiry_date",
+        "location",
+        "region"
+      ]
+    },
+    "emergency_requests": {
+      "file": "emergency_requests.csv",
+      "rows": 500,
+      "columns": [
+        "request_id",
+        "hospital_id",
+        "blood_group",
+        "component",
+        "units_required",
+        "urgency",
+        "timestamp",
+        "location",
+        "status"
+      ]
+    },
+    "donors": {
+      "file": "donors.csv",
+      "rows": 1000,
+      "columns": [
+        "donor_id",
+        "blood_group",
+        "last_donation_date",
+        "donation_count",
+        "eligible",
+        "available",
+        "latitude",
+        "longitude",
+        "region"
+      ]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "dataset_name": "Processed Donor Features (Leakage-Hardened)",
+  "raw_source": "C:\\Users\\abhin\\Desktop\\LifeLink_ai_final\\data\\raw\\blood_transfusion.csv",
+  "processed_file": "C:\\Users\\abhin\\Desktop\\LifeLink_ai_final\\data\\processed\\donor_features.csv",
+  "rows": 748,
+  "total_columns": 11,
+  "feature_transformations": [
+    {
+      "original_feature": "Recency (months)",
+      "processed_feature": "recency_months",
+      "transformation": "Cast to float",
+      "reason": "Ensure uniform numeric data typing"
+    },
+    {
+      "original_feature": "Frequency (times)",
+      "processed_feature": "frequency_times",
+      "transformation": "Cast to float",
+      "reason": "Ensure uniform numeric data typing"
+    },
+    {
+      "original_feature": "Monetary (c.c. blood)",
+      "processed_feature": "monetary_cc",
+      "transformation": "Cast to float",
+      "reason": "Quantifies total lifetime volume in cubic centimeters (250cc * Frequency)"
+    },
+    {
+      "original_feature": "Time (months)",
+      "processed_feature": "time_months",
+      "transformation": "Cast to float",
+      "reason": "Quantifies donor tenure duration"
+    },
+    {
+      "original_feature": "Frequency / Time",
+      "processed_feature": "donation_regularity",
+      "transformation": "frequency_times / (time_months + 1)",
+      "reason": "Measures donor loyalty rate per active month; +1 avoids division by zero"
+    },
+    {
+      "original_feature": "Recency / Time",
+      "processed_feature": "recency_to_time_ratio",
+      "transformation": "recency_months / (time_months + 1)",
+      "reason": "Measures donor dormancy; high ratio signifies a lapsed donor"
+    },
+    {
+      "original_feature": "RFM raw values",
+      "processed_feature": "*_log",
+      "transformation": "np.log1p(x)",
+      "reason": "Dampens heavy positive skew in donation counts and months"
+    }
+  ],
+  "standardization_policy": "Delegated strictly to training pipeline (fit on X_train only)",
+  "target_column": "target_donated",
+  "target_balance": {
+    "0_did_not_donate": 570,
+    "1_donated": 178,
+    "positive_class_ratio": 0.23796791443850268
+  }
+}

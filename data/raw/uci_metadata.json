@@ -1,0 +1,16 @@
+{
+  "dataset_name": "UCI Blood Transfusion Service Center Dataset",
+  "source_url": "https://archive.ics.uci.edu/ml/machine-learning-databases/blood-transfusion/transfusion.data",
+  "local_path": "C:\\Users\\abhin\\Desktop\\LifeLink_ai_final\\data\\raw\\blood_transfusion.csv",
+  "sha256_checksum": "96c8e1091b9c037bcaf25a19b24b49d07771cd88689ffd273e056e9e8845ffe7",
+  "rows": 748,
+  "columns": [
+    "Recency (months)",
+    "Frequency (times)",
+    "Monetary (c.c. blood)",
+    "Time (months)",
+    "whether he/she donated blood in March 2007"
+  ],
+  "purpose": "Exclusively for Donor Return Behavior Prediction (NOT for inventory or demand forecasting)",
+  "status": "RAW_UNMODIFIED"
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "experiment_id": "EXP-FORECAST-DEMAND_FORECAST_MOVING_AVERAGE_7D",
+    "model": "demand_forecast_moving_average_7d",
+    "algorithm": "7-day Moving Average (Baseline)",
+    "validation_metrics": {
+      "mae": 1.643839770962733,
+      "rmse": 2.6646594594690494,
+      "mape": 55.342412097272884
+    },
+    "test_metrics": {
+      "mae": 1.5640891886645962,
+      "rmse": 2.5511749412488856,
+      "mape": 57.085091833750624
+    },
+    "training_time_ms": 0.0,
+    "status": "EXPERIMENTAL",
+    "artifact_path": "C:\\Users\\abhin\\Desktop\\LifeLink_ai_final\\models\\saved\\demand_forecast_moving_average_7d.joblib"
+  },
+  {
+    "experiment_id": "EXP-FORECAST-DEMAND_FORECAST_MOVING_AVERAGE_14D",
+    "model": "demand_forecast_moving_average_14d",
+    "algorithm": "14-day Moving Average (Baseline)",
+    "validation_metrics": {
+      "mae": 1.5778702445652173,
+      "rmse": 2.592000343952977,
+      "mape": 50.41716564761616
+    },
+    "test_metrics": {
+      "mae": 1.5090620147515525,
+      "rmse": 2.491303258708635,
+      "mape": 53.04306904298597
+    },
+    "training_time_ms": 0.0,
+    "status": "EXPERIMENTAL",
+    "artifact_path": "C:\\Users\\abhin\\Desktop\\LifeLink_ai_final\\models\\saved\\demand_forecast_moving_average_14d.joblib"
+  },
+  {
+    "experiment_id": "EXP-FORECAST-DEMAND_FORECAST_EXPONENTIAL_SMOOTHING_V1",
+    "model": "demand_forecast_exponential_smoothing_v1",
+    "algorithm": "Exponential Smoothing",
+    "validation_metrics": {
+      "mae": 1.6871603260869565,
+      "rmse": 2.737040858855322,
+      "mape": 58.27090541693202
+    },
+    "test_metrics": {
+      "mae": 1.606334918478261,
+      "rmse": 2.623676555613946,
+      "mape": 60.027338647670526
+    },
+    "training_time_ms": 67.54,
+    "status": "EXPERIMENTAL",
+    "artifact_path": "C:\\Users\\abhin\\Desktop\\LifeLink_ai_final\\models\\saved\\demand_forecast_exponential_smoothing_v1.joblib"
+  },
+  {
+    "experiment_id": "EXP-FORECAST-DEMAND_FORECAST_XGBOOST_V1",
+    "model": "demand_forecast_xgboost_v1",
+    "algorithm": "Lagged Feature XGBoost Regressor",
+    "validation_metrics": {
+      "mae": 1.464330792427063,
+      "rmse": 2.4390027231324005,
+      "mape": 43.52689815348608
+    },
+    "test_metrics": {
+      "mae": 1.401627540588379,
+      "rmse": 2.3579485288378197,
+      "mape": 45.46224006344994
+    },
+    "training_time_ms": 1436.22,
+    "status": "VALIDATED",
+    "artifact_path": "C:\\Users\\abhin\\Desktop\\LifeLink_ai_final\\models\\saved\\demand_forecast_xgboost_v1.joblib"
+  }
+]

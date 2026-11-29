@@ -1,0 +1,177 @@
+[
+  {
+    "experiment_id": "EXP-DONOR-DONOR_RETURN_LOGISTIC_V1",
+    "model": "donor_return_logistic_v1",
+    "algorithm": "Logistic Regression (Baseline)",
+    "features": [
+      "recency_months",
+      "frequency_times",
+      "time_months",
+      "donation_regularity",
+      "recency_to_time_ratio"
+    ],
+    "parameters": {
+      "class_weight": "balanced",
+      "solver": "lbfgs",
+      "max_iter": 1000
+    },
+    "training_time_ms": 14.21,
+    "validation_metrics": {
+      "precision": 0.4222222222222222,
+      "recall": 0.7037037037037037,
+      "f1": 0.5277777777777778,
+      "roc_auc": 0.7388027562446167,
+      "accuracy": 0.6991150442477876
+    },
+    "test_metrics": {
+      "precision": 0.4418604651162791,
+      "recall": 0.7037037037037037,
+      "f1": 0.5428571428571428,
+      "roc_auc": 0.7532299741602069,
+      "accuracy": 0.7168141592920354,
+      "confusion_matrix": [
+        [
+          62,
+          24
+        ],
+        [
+          8,
+          19
+        ]
+      ]
+    },
+    "explainability": {
+      "type": "linear_coefficients",
+      "weights": {
+        "time_months_zscore": -0.7393,
+        "frequency_times_zscore": 0.5333,
+        "recency_to_time_ratio_zscore": -0.4922,
+        "recency_months_zscore": -0.3827,
+        "donation_regularity_zscore": 0.225
+      }
+    },
+    "status": "REJECTED",
+    "artifact_path": "C:\\Users\\abhin\\Desktop\\LifeLink_ai_final\\models\\saved\\donor_return_logistic_v1.joblib"
+  },
+  {
+    "experiment_id": "EXP-DONOR-DONOR_RETURN_RANDOM_FOREST_V1",
+    "model": "donor_return_random_forest_v1",
+    "algorithm": "Random Forest Classifier",
+    "features": [
+      "recency_months",
+      "frequency_times",
+      "time_months",
+      "donation_regularity",
+      "recency_to_time_ratio",
+      "recency_log",
+      "frequency_log",
+      "time_log"
+    ],
+    "parameters": {
+      "n_estimators": 100,
+      "max_depth": 4,
+      "class_weight": "balanced"
+    },
+    "training_time_ms": 145.04,
+    "validation_metrics": {
+      "precision": 0.4,
+      "recall": 0.6666666666666666,
+      "f1": 0.5,
+      "roc_auc": 0.7405254091300603,
+      "accuracy": 0.6814159292035398
+    },
+    "test_metrics": {
+      "precision": 0.4166666666666667,
+      "recall": 0.7407407407407407,
+      "f1": 0.5333333333333333,
+      "roc_auc": 0.7450473729543498,
+      "accuracy": 0.6902654867256637,
+      "confusion_matrix": [
+        [
+          58,
+          28
+        ],
+        [
+          7,
+          20
+        ]
+      ]
+    },
+    "explainability": {
+      "type": "feature_importances",
+      "weights": {
+        "donation_regularity": 0.2511,
+        "recency_log": 0.1619,
+        "recency_months": 0.1453,
+        "recency_to_time_ratio": 0.1026,
+        "frequency_times": 0.0924,
+        "time_months": 0.0855,
+        "frequency_log": 0.0854,
+        "time_log": 0.0759
+      }
+    },
+    "status": "VALIDATED",
+    "artifact_path": "C:\\Users\\abhin\\Desktop\\LifeLink_ai_final\\models\\saved\\donor_return_random_forest_v1.joblib"
+  },
+  {
+    "experiment_id": "EXP-DONOR-DONOR_RETURN_XGBOOST_V1",
+    "model": "donor_return_xgboost_v1",
+    "algorithm": "XGBoost Classifier",
+    "features": [
+      "recency_months",
+      "frequency_times",
+      "time_months",
+      "donation_regularity",
+      "recency_to_time_ratio",
+      "recency_log",
+      "frequency_log",
+      "time_log"
+    ],
+    "parameters": {
+      "n_estimators": 100,
+      "max_depth": 3,
+      "learning_rate": 0.05,
+      "scale_pos_weight": 3.2
+    },
+    "training_time_ms": 322.54,
+    "validation_metrics": {
+      "precision": 0.3953488372093023,
+      "recall": 0.6296296296296297,
+      "f1": 0.4857142857142857,
+      "roc_auc": 0.7263135228251507,
+      "accuracy": 0.6814159292035398
+    },
+    "test_metrics": {
+      "precision": 0.3673469387755102,
+      "recall": 0.6666666666666666,
+      "f1": 0.47368421052631576,
+      "roc_auc": 0.7060723514211886,
+      "accuracy": 0.6460176991150443,
+      "confusion_matrix": [
+        [
+          55,
+          31
+        ],
+        [
+          9,
+          18
+        ]
+      ]
+    },
+    "explainability": {
+      "type": "feature_importances",
+      "weights": {
+        "donation_regularity": 0.3647,
+        "frequency_times": 0.2012,
+        "recency_months": 0.1968,
+        "recency_to_time_ratio": 0.1267,
+        "time_months": 0.1107,
+        "recency_log": 0.0,
+        "frequency_log": 0.0,
+        "time_log": 0.0
+      }
+    },
+    "status": "REJECTED",
+    "artifact_path": "C:\\Users\\abhin\\Desktop\\LifeLink_ai_final\\models\\saved\\donor_return_xgboost_v1.joblib"
+  }
+]

@@ -1,0 +1,199 @@
+{
+  "pipeline_name": "LIFELINK AI Phase 1 Data Pipeline",
+  "status": "SUCCESS",
+  "datasets": {
+    "uci_donor_raw": {
+      "dataset": "uci_donor_raw",
+      "rows": 748,
+      "valid_rows": 748,
+      "invalid_rows": 0,
+      "duplicates": 215,
+      "missing_values": 0,
+      "target_distribution": {
+        "0": 570,
+        "1": 178
+      },
+      "warnings": [
+        "Found 215 duplicate feature rows (common in RFM discretization)."
+      ],
+      "errors": [],
+      "is_valid": true
+    },
+    "processed_donor_features": {
+      "rows": 748,
+      "columns": 21,
+      "missing_values": 0,
+      "target_distribution": {
+        "0_did_not_donate": 570,
+        "1_donated": 178
+      }
+    },
+    "synthetic_demand": {
+      "dataset": "demand",
+      "rows": 93568,
+      "valid_rows": 93568,
+      "invalid_rows": 0,
+      "duplicates": 0,
+      "missing_values": 0,
+      "warnings": [],
+      "errors": [],
+      "is_valid": true
+    },
+    "synthetic_inventory": {
+      "dataset": "inventory",
+      "rows": 434,
+      "valid_rows": 434,
+      "invalid_rows": 0,
+      "duplicates": 0,
+      "missing_values": 0,
+      "warnings": [],
+      "errors": [],
+      "is_valid": true
+    },
+    "synthetic_emergency_requests": {
+      "dataset": "emergency_requests",
+      "rows": 500,
+      "valid_rows": 500,
+      "invalid_rows": 0,
+      "duplicates": 0,
+      "missing_values": 0,
+      "warnings": [],
+      "errors": [],
+      "is_valid": true
+    },
+    "synthetic_donors": {
+      "dataset": "synthetic_donors",
+      "rows": 1000,
+      "valid_rows": 1000,
+      "invalid_rows": 0,
+      "duplicates": 0,
+      "missing_values": 0,
+      "warnings": [],
+      "errors": [],
+      "is_valid": true
+    }
+  },
+  "chronological_splits": {
+    "split_strategy": "Chronological (Time-Series Disjoint)",
+    "source_file": "C:\\Users\\abhin\\Desktop\\LifeLink_ai_final\\data\\synthetic\\demand.csv",
+    "total_records": 93568,
+    "splits": {
+      "train": {
+        "file": "train.csv",
+        "rows": 70016,
+        "ratio": 0.7483,
+        "date_min": "2024-01-01",
+        "date_max": "2025-06-30",
+        "unique_days": 547
+      },
+      "validation": {
+        "file": "val.csv",
+        "rows": 11776,
+        "ratio": 0.1259,
+        "date_min": "2025-07-01",
+        "date_max": "2025-09-30",
+        "unique_days": 92
+      },
+      "test": {
+        "file": "test.csv",
+        "rows": 11776,
+        "ratio": 0.1259,
+        "date_min": "2025-10-01",
+        "date_max": "2025-12-31",
+        "unique_days": 92
+      }
+    },
+    "leakage_check": {
+      "train_val_overlap": 0,
+      "val_test_overlap": 0,
+      "train_test_overlap": 0,
+      "is_valid": true
+    }
+  },
+  "uci_metadata": {
+    "dataset_name": "UCI Blood Transfusion Service Center Dataset",
+    "source_url": "https://archive.ics.uci.edu/ml/machine-learning-databases/blood-transfusion/transfusion.data",
+    "local_path": "C:\\Users\\abhin\\Desktop\\LifeLink_ai_final\\data\\raw\\blood_transfusion.csv",
+    "sha256_checksum": "96c8e1091b9c037bcaf25a19b24b49d07771cd88689ffd273e056e9e8845ffe7",
+    "rows": 748,
+    "columns": [
+      "Recency (months)",
+      "Frequency (times)",
+      "Monetary (c.c. blood)",
+      "Time (months)",
+      "whether he/she donated blood in March 2007"
+    ],
+    "purpose": "Exclusively for Donor Return Behavior Prediction (NOT for inventory or demand forecasting)",
+    "status": "RAW_UNMODIFIED"
+  },
+  "synthetic_metadata": {
+    "dataset_name": "LIFELINK AI Synthetic Operational Suite",
+    "dataset_version": "1.0.0",
+    "schema_version": "1.0.0",
+    "generation_timestamp": "2026-09-23T09:20:14.029931Z",
+    "random_seed": 42,
+    "is_synthetic": true,
+    "demonstration_notice": "SYNTHETIC OPERATIONAL DATA for prototype demonstration only. NOT actual hospital statistics.",
+    "files": {
+      "demand": {
+        "file": "demand.csv",
+        "rows": 93568,
+        "columns": [
+          "date",
+          "blood_bank_id",
+          "blood_group",
+          "component",
+          "units_requested",
+          "units_issued",
+          "emergency_requests",
+          "region"
+        ]
+      },
+      "inventory": {
+        "file": "inventory.csv",
+        "rows": 434,
+        "columns": [
+          "inventory_id",
+          "blood_bank_id",
+          "blood_group",
+          "component",
+          "units_available",
+          "collection_date",
+          "expiry_date",
+          "location",
+          "region"
+        ]
+      },
+      "emergency_requests": {
+        "file": "emergency_requests.csv",
+        "rows": 500,
+        "columns": [
+          "request_id",
+          "hospital_id",
+          "blood_group",
+          "component",
+          "units_required",
+          "urgency",
+          "timestamp",
+          "location",
+          "status"
+        ]
+      },
+      "donors": {
+        "file": "donors.csv",
+        "rows": 1000,
+        "columns": [
+          "donor_id",
+          "blood_group",
+          "last_donation_date",
+          "donation_count",
+          "eligible",
+          "available",
+          "latitude",
+          "longitude",
+          "region"
+        ]
+      }
+    }
+  }
+}

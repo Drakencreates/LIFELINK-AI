@@ -1,0 +1,128 @@
+{
+  "phase": "2.2",
+  "timestamp": "2026-09-23T18:27:51Z",
+  "audit_1_donor_id": {
+    "has_explicit_id_column": false,
+    "total_rows": 748,
+    "unique_donor_ids": 748,
+    "repeated_donor_ids": 0,
+    "rows_belonging_to_repeated_ids": 0,
+    "exact_duplicate_rows": 215,
+    "exact_duplicate_clusters": 60,
+    "rows_in_exact_duplicate_clusters": 275,
+    "entity_interpretation": "Each row corresponds to a unique donor according to the donor identifier (individual randomly sampled donor records from the blood center database)."
+  },
+  "audit_2_feature_groups": {
+    "grouping_features": [
+      "Recency (months)",
+      "Frequency (times)",
+      "Monetary (c.c. blood)",
+      "Time (months)"
+    ],
+    "total_rows": 748,
+    "unique_feature_vectors": 502,
+    "shared_feature_vectors": 69,
+    "donors_in_shared_groups": 315,
+    "conflicting_label_groups": 31,
+    "donors_in_conflicting_groups": 200,
+    "pure_positive_shared_groups": 5,
+    "pure_negative_shared_groups": 33,
+    "scientific_interpretation": "Different donors can share identical observed feature values while having different return outcomes, indicating that the available features do not fully capture the factors associated with donor return behavior."
+  },
+  "baseline_reproduction": {
+    "donor_return_logistic_v1": {
+      "name": "Logistic Regression (Baseline)",
+      "val_f1": 0.5277777777777778,
+      "val_roc_auc": 0.7388027562446167,
+      "val_pr_auc": 0.5748449178094164,
+      "test_accuracy": 0.7168141592920354,
+      "test_precision": 0.4418604651162791,
+      "test_recall": 0.7037037037037037,
+      "test_f1": 0.5428571428571428,
+      "test_roc_auc": 0.7532299741602069,
+      "test_pr_auc": 0.544678492996207,
+      "confusion_matrix": [
+        [
+          62,
+          24
+        ],
+        [
+          8,
+          19
+        ]
+      ]
+    },
+    "donor_return_random_forest_v1": {
+      "name": "Random Forest Classifier",
+      "val_f1": 0.5,
+      "val_roc_auc": 0.7405254091300603,
+      "val_pr_auc": 0.5346806854528173,
+      "test_accuracy": 0.6902654867256637,
+      "test_precision": 0.4166666666666667,
+      "test_recall": 0.7407407407407407,
+      "test_f1": 0.5333333333333333,
+      "test_roc_auc": 0.7450473729543498,
+      "test_pr_auc": 0.5627904650272848,
+      "confusion_matrix": [
+        [
+          58,
+          28
+        ],
+        [
+          7,
+          20
+        ]
+      ]
+    },
+    "donor_return_xgboost_v1": {
+      "name": "XGBoost Classifier",
+      "val_f1": 0.4857142857142857,
+      "val_roc_auc": 0.7263135228251507,
+      "val_pr_auc": 0.5388017030817913,
+      "test_accuracy": 0.6460176991150443,
+      "test_precision": 0.3673469387755102,
+      "test_recall": 0.6666666666666666,
+      "test_f1": 0.47368421052631576,
+      "test_roc_auc": 0.7060723514211886,
+      "test_pr_auc": 0.5413651994929176,
+      "confusion_matrix": [
+        [
+          55,
+          31
+        ],
+        [
+          9,
+          18
+        ]
+      ]
+    }
+  },
+  "feature_ablation": {
+    "Exp 1: Original RFM + Time (Raw 4)": {
+      "features": [
+        "recency_months",
+        "frequency_times",
+        "monetary_cc",
+        "time_months"
+      ],
+      "feature_count": 4,
+      "rf_cv_f1": "0.4948 \u00b1 0.0458",
+      "rf_cv_roc_auc": "0.7337 \u00b1 0.0326",
+      "rf_cv_pr_auc": "0.5216 \u00b1 0.0358",
+      "lr_cv_f1": "0.5098 \u00b1 0.0430",
+      "lr_cv_roc_auc": "0.7496 \u00b1 0.0389",
+      "lr_cv_pr_auc": "0.5154 \u00b1 0.0616",
+      "raw_metrics_rf": {
+        "accuracy_mean": 0.694488188976378,
+        "accuracy_std": 0.032427181546415766,
+        "precision_mean": 0.408764705882353,
+        "precision_std": 0.03946332017829992,
+        "recall_mean": 0.6290322580645161,
+        "recall_std": 0.06505154177313623,
+        "f1_mean": 0.4948259328747134,
+        "f1_std": 0.04578652544625247,
+        "roc_auc_mean": 0.7336872990799247,
+        "roc_auc_std": 0.0325858153059456,
+        "pr_auc_mean": 0.5215649812777056,
+        "pr_auc_std": 0.035798915997201766,
+        "oof_probs": 

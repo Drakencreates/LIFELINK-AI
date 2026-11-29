@@ -1,0 +1,75 @@
+# Lifelink AI Root .gitignore
+
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Python / Virtual Environments
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Environment Variables & Secrets
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.pem
+*.key
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Runtime data & Large datasets
+*.sqlite
+*.sqlite3
+data/raw/*.csv
+data/raw/*.zip
+data/raw/*.parquet
+!data/raw/.gitkeep
+models/saved/*.pkl
+models/saved/*.joblib
+models/saved/*.onnx
+!models/saved/.gitkeep
+
+# IDE & OS files
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Build outputs
+frontend/dist/
+frontend/build/
+backend/dist/
+ml-service/dist/

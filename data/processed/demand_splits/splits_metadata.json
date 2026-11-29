@@ -1,0 +1,37 @@
+{
+  "split_strategy": "Chronological (Time-Series Disjoint)",
+  "source_file": "C:\\Users\\abhin\\Desktop\\LifeLink_ai_final\\data\\synthetic\\demand.csv",
+  "total_records": 93568,
+  "splits": {
+    "train": {
+      "file": "train.csv",
+      "rows": 70016,
+      "ratio": 0.7483,
+      "date_min": "2024-01-01",
+      "date_max": "2025-06-30",
+      "unique_days": 547
+    },
+    "validation": {
+      "file": "val.csv",
+      "rows": 11776,
+      "ratio": 0.1259,
+      "date_min": "2025-07-01",
+      "date_max": "2025-09-30",
+      "unique_days": 92
+    },
+    "test": {
+      "file": "test.csv",
+      "rows": 11776,
+      "ratio": 0.1259,
+      "date_min": "2025-10-01",
+      "date_max": "2025-12-31",
+      "unique_days": 92
+    }
+  },
+  "leakage_check": {
+    "train_val_overlap": 0,
+    "val_test_overlap": 0,
+    "train_test_overlap": 0,
+    "is_valid": true
+  }
+}
